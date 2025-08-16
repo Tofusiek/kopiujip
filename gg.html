@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopiowanie IP Minecraft</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1f1f2e;
+    font-family: Arial, sans-serif;
+    color: white;
+    flex-direction: column;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<h1>Łączenie z serwerem...</h1>
+<script>
+  const ip = 'mchit.falixsrv.me';
+  const redirectURL = 'https://twojastrona.pl'; // <-- tutaj wpisz URL głównej strony
+
+  // automatyczne kopiowanie po wejściu
+  navigator.clipboard.writeText(ip).then(() => {
+    console.log('IP skopiowane:', ip);
+    // po skopiowaniu przekierowujemy z powrotem
+    window.location.href = redirectURL;
+  }).catch(() => {
+    // jeśli kopiowanie nie zadziała, przekierowujemy i informujemy użytkownika
+    alert('Skopiuj ręcznie: ' + ip);
+    window.location.href = redirectURL;
+  });
+</script>
+</body>
+</html>
